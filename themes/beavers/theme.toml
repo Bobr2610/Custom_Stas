@@ -1,0 +1,130 @@
+name = "Beavers"
+artwork = "engraved"
+
+# Все координаты в пикселях холста 666 × 400.
+# x растёт вправо, y — вниз. У чисел x/y означают центр.
+# У слоёв x/y означают левый верхний угол. Порядок снизу вверх.
+[scene]
+mode = "layers" # "images" использует готовые PNG и GIF.
+width = 666
+height = 400
+seconds = 60
+frame_ms = 100
+gif_width = 400
+png_width = 1332
+gif = "background.gif"
+png = "background.png"
+matte = "#23312b"
+
+[style]
+font = "../../fonts/DejaVuSerif-Bold.ttf"
+number_top = "#fff1bd"
+number_body = "#e7ae56"
+number_shadow = "#221108"
+label_color = "#fff1cd"
+
+[stats.total]
+x = 165
+y = 188
+size = 25
+max_width = 56
+label = "Total"
+label_x = 82
+label_y = 180
+label_size = 14
+label_max_width = 91
+subtitle = "Contributions"
+subtitle_y = 196
+subtitle_size = 14
+
+[stats.current]
+x = 333
+y = 183
+size = 30
+max_width = 48
+
+[stats.longest]
+x = 605
+y = 188
+size = 25
+max_width = 56
+label = "Longest"
+label_x = 516
+label_y = 180
+label_size = 14
+label_max_width = 91
+subtitle = "Streak"
+subtitle_y = 196
+subtitle_size = 14
+
+[[layers]]
+name = "waterfall"
+file = "layers/waterfall.png"
+x = 0
+y = 0
+width = 666
+height = 400
+flow = true
+flow_x = 224
+flow_width = 219
+flow_height = 316
+flow_cycles = 21
+
+[[layers]]
+name = "walls"
+file = "layers/walls.png"
+x = 0
+y = 0
+width = 666
+height = 400
+
+[[layers]]
+name = "axle"
+file = "layers/axle.png"
+x = 119
+y = 172
+width = 428
+height = 28
+
+[[layers]]
+name = "shadow-left"
+file = "layers/shadow-left.png"
+x = 35
+y = 386
+width = 134
+height = 13
+
+[[layers]]
+name = "shadow-right"
+file = "layers/shadow-right.png"
+x = 512
+y = 349
+width = 114
+height = 14
+
+[[layers]]
+name = "wheel"
+file = "layers/wheel.png"
+x = 244
+y = 93
+width = 179
+height = 179
+turn_seconds = 60
+
+[[layers]]
+name = "beaver-left"
+file = "layers/beaver-left.gif"
+x = 22
+y = 254
+width = 154
+height = 154
+cycles = 14
+
+[[layers]]
+name = "beaver-right"
+file = "layers/beaver-right.gif"
+x = 502
+y = 230
+width = 135
+height = 135
+cycles = 7

@@ -1,188 +1,42 @@
-name: Update Overlay Counter
+name: Build Custom Stats
 
 on:
-  push:
-    branches: [main, master]
-    paths-ignore:
-      - 'counter.png'
-      - 'theme/**'
-      - 'Theme/**'
-      - 'background.png'
-      - 'README.md'
   schedule:
-    - cron: '0 0,12 * * *'  # Twice a day
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+permissions:
+  contents: write
+
+concurrency:
+  group: custom-stats-main
+  cancel-in-progress: false
 
 jobs:
-  update-counter:
+  render:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends imagemagick jq fonts-dejavu-core
-
-      - name: Get GitHub contribution stats
-        id: stats
-        run: |
-          USER="${{ github.repository_owner }}"
-          echo "user=$USER" >> $GITHUB_OUTPUT
-          
-          TOTAL=""
-          CURRENT=""
-          LONGEST=""
-          
-          # 1. Try streak-stats.demolab.com (no token needed)
-          RESP=$(curl -sfL -H "User-Agent: Mozilla/5.0 (compatible; GitHub-Actions)" \
-            -H "Accept: application/json" \
-            "https://streak-stats.demolab.com/?user=$USER&type=json" 2>/dev/null || true)
-          
-          if [ -n "$RESP" ] && echo "$RESP" | jq -e '.totalContributions' >/dev/null 2>&1; then
-            TOTAL=$(echo "$RESP" | jq -r '.totalContributions')
-            CURRENT=$(echo "$RESP" | jq -r '.currentStreak.length // 0')
-            LONGEST=$(echo "$RESP" | jq -r '.longestStreak.length // 0')
-            echo "Source: streak-stats.demolab.com"
-          fi
-          
-          # 2. Fallback: counter.json
-          if [ -z "$TOTAL" ] || [ "$TOTAL" = "null" ]; then
-            TOTAL=$(jq -r '.total // 0' counter.json 2>/dev/null || echo "0")
-            CURRENT=$(jq -r '.current // 0' counter.json 2>/dev/null || echo "0")
-            LONGEST=$(jq -r '.longest // 0' counter.json 2>/dev/null || echo "0")
-            echo "Source: counter.json fallback"
-          fi
-          
-          echo "total=$TOTAL" >> $GITHUB_OUTPUT
-          echo "current=$CURRENT" >> $GITHUB_OUTPUT
-          echo "longest=$LONGEST" >> $GITHUB_OUTPUT
-          echo "Total: $TOTAL, Current: $CURRENT, Longest: $LONGEST"
-
-      - name: Generate counter from beaver theme
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: -r requirements.txt
+      - name: Render both counters
         env:
-          TOTAL: ${{ steps.stats.outputs.total }}
-          CURRENT: ${{ steps.stats.outputs.current }}
-          LONGEST: ${{ steps.stats.outputs.longest }}
+          OWNER: ${{ github.repository_owner }}
+        run: python render.py --theme beavers --theme launch-loop --user "$OWNER" --output dist
+      - name: Validate animations and publish together
         run: |
-          TOTAL="${TOTAL:-0}"
-          CURRENT="${CURRENT:-0}"
-          LONGEST="${LONGEST:-0}"
-          
-          mkdir -p theme Theme
-          for i in 0 1 2 3 4 5 6 7 8 9; do
-            for dir in theme Theme; do
-              [ -f "$dir/$i.png" ] || convert -size 40x52 xc:transparent -font DejaVu-Sans -fill '#22c55e' -stroke '#15803d' -strokewidth 3 -pointsize 40 -gravity center -annotate +0+0 "$i" "$dir/$i.png"
-            done
+          python tools/check_counters.py dist
+          for theme in beavers launch-loop; do
+            cp dist/"$theme"/counter.{gif,png} examples/"$theme"/
           done
-          
-          BG=""
-          [ -f "Theme/theme_beavers.png" ] && BG="Theme/theme_beavers.png"
-          [ -z "$BG" ] && [ -f "theme/theme_beavers.png" ] && BG="theme/theme_beavers.png"
-          [ -z "$BG" ] && ls Theme/*.png 1>/dev/null 2>&1 && BG=$(ls Theme/*.png | head -1)
-          [ -z "$BG" ] && ls theme/*.png 1>/dev/null 2>&1 && BG=$(ls theme/*.png | head -1)
-          [ -z "$BG" ] && [ -f "background.png" ] && BG="background.png"
-          
-          if [ -z "$BG" ]; then
-            convert -size 1332x800 xc:transparent -background transparent counter.png
-            exit 0
-          fi
-          
-          WIDTH=$(identify -format "%w" "$BG")
-          DIGIT_W=60
-          DIGIT_H=78
-          SPACING=2
-          
-          calc_start_x() {
-            local n=$1
-            local center=$2
-            local len=${#n}
-            [ $len -eq 0 ] && len=1
-            local w=$((len * (DIGIT_W + SPACING) - SPACING))
-            local x=$((center - w/2))
-            [ $x -lt 10 ] && x=10
-            echo $x
-          }
-          
-          HEIGHT=$(identify -format "%h" "$BG")
-          CENTER_Y=$(( (HEIGHT - DIGIT_H) / 2 ))
-          
-          SIDE_MARGIN=180
-          TOTAL_X=$(calc_start_x "$TOTAL" $SIDE_MARGIN)
-          CURRENT_X=$(calc_start_x "$CURRENT" $((WIDTH/2)))
-          LONGEST_X=$(calc_start_x "$LONGEST" $((WIDTH - SIDE_MARGIN)))
-          
-          TOTAL_Y=$((CENTER_Y - DIGIT_H/2))
-          CURRENT_Y=$TOTAL_Y
-          LONGEST_Y=$TOTAL_Y
-          
-          COMPOSITE_CMD="convert '$BG'"
-          
-          add_num() {
-            local NUM=$1
-            local SX=$2
-            local SY=$3
-            [ -z "$NUM" ] && NUM="0"
-            local LEN=${#NUM}
-            [ $LEN -eq 0 ] && NUM="0" && LEN=1
-            local i XP D DF
-            for i in $(seq 0 $((LEN - 1))); do
-              D="${NUM:$i:1}"
-              DF="Theme/$D.png"
-              [ ! -f "$DF" ] && DF="theme/$D.png"
-              if [ -f "$DF" ]; then
-                XP=$((SX + i * (DIGIT_W + SPACING)))
-                COMPOSITE_CMD="$COMPOSITE_CMD \\( '$DF' -resize ${DIGIT_W}x${DIGIT_H} \\) -geometry +${XP}+${SY} -composite"
-              fi
-            done
-          }
-          
-          add_num "$TOTAL" "$TOTAL_X" "$TOTAL_Y"
-          add_num "$CURRENT" "$CURRENT_X" "$CURRENT_Y"
-          add_num "$LONGEST" "$LONGEST_X" "$LONGEST_Y"
-          
-          COMPOSITE_CMD="$COMPOSITE_CMD counter.png"
-          eval $COMPOSITE_CMD
-
-      - name: Commit counter.png first
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add counter.png
-          git diff --staged --quiet || git commit -m "Update counter image"
-
-      - name: Update README badge with commit SHA (busts cache)
-        id: cachebust
-        env:
-          REPO: ${{ github.repository }}
-        run: |
-          SHA=$(git rev-parse HEAD)
-          echo "sha=$SHA" >> $GITHUB_OUTPUT
-          export SHA REPO
-          python3 << 'PYEOF'
-          import re, os
-          repo = os.environ['REPO']
-          sha = os.environ.get('SHA', '')
-          new_url = f'https://raw.githubusercontent.com/{repo}/{sha}/counter.png'
-          badge = f'[![Stats]({new_url})](https://github.com/{repo})'
-          with open('README.md') as f:
-            content = f.read()
-          content = re.sub(
-            r'\[!\[Stats\]\(https://raw\.githubusercontent\.com/[^)]+\)\]\(https://github\.com/[^)]+\)',
-            badge,
-            content
-          )
-          with open('README.md', 'w') as f:
-            f.write(content)
-          print(f"Badge URL: /{sha[:7]}/counter.png")
-          PYEOF
-
-      - name: Commit README and Push
-        run: |
-          git add README.md
-          git diff --staged --quiet || git commit -m "Update README badge: ${{ steps.stats.outputs.total }}/${{ steps.stats.outputs.current }}/${{ steps.stats.outputs.longest }}"
-          git push
+          cp dist/launch-loop/counter.png counter.png
+          git add counter.png examples/{beavers,launch-loop}/counter.{gif,png}
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update GitHub counters"
+          git push origin HEAD:main

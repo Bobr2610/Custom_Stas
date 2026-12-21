@@ -1,0 +1,46 @@
+name = "Silicon Lab"
+width = 880
+height = 500
+png = "background.png"
+gif = "background.gif"
+font = "../../fonts/DejaVuSans-Bold.ttf"
+label_font = "../../fonts/DejaVuSansMono.ttf"
+matte = "#100e0b"
+label_color = "#d9c4a0"
+number_color = "#fff1d2"
+accent = "#a9f0c3"
+
+[stats.total]
+label = "TOTAL CONTRIBUTIONS"
+label_x = 492
+label_y = 189
+x = 816
+y = 189
+anchor = "rm"
+label_size = 15
+size = 38
+max_width = 148
+
+[stats.current]
+label = "CURRENT STREAK"
+label_x = 492
+label_y = 282
+x = 816
+y = 282
+anchor = "rm"
+label_size = 15
+size = 38
+max_width = 148
+unit = "days"
+
+[stats.longest]
+label = "LONGEST STREAK"
+label_x = 492
+label_y = 375
+x = 816
+y = 375
+anchor = "rm"
+label_size = 15
+size = 38
+max_width = 148
+unit = "days"

@@ -1,0 +1,46 @@
+name = "Orbital Ops"
+width = 940
+height = 480
+png = "background.png"
+gif = "background.gif"
+font = "../../fonts/DejaVuSans-Bold.ttf"
+label_font = "../../fonts/DejaVuSansMono.ttf"
+matte = "#08101f"
+label_color = "#9fb7d2"
+number_color = "#f4faff"
+accent = "#6ae7fc"
+
+[stats.total]
+label = "TOTAL CONTRIBUTIONS"
+label_x = 58
+label_y = 355
+x = 58
+y = 404
+anchor = "lm"
+label_size = 14
+size = 44
+max_width = 230
+
+[stats.current]
+label = "CURRENT STREAK"
+label_x = 355
+label_y = 355
+x = 355
+y = 404
+anchor = "lm"
+label_size = 14
+size = 44
+max_width = 230
+unit = "days"
+
+[stats.longest]
+label = "LONGEST STREAK"
+label_x = 652
+label_y = 355
+x = 652
+y = 404
+anchor = "lm"
+label_size = 14
+size = 44
+max_width = 230
+unit = "days"

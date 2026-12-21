@@ -1,0 +1,6 @@
+/dist/
+/*.zip
+/.agents/
+__pycache__/
+.counter-state.json
+.venv/

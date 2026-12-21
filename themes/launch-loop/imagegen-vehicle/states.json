@@ -1,0 +1,54 @@
+{
+  "size": [
+    192,
+    330
+  ],
+  "nozzle_origin": [
+    96,
+    226
+  ],
+  "states": [
+    {
+      "state": "standby",
+      "start_ms": 0,
+      "duration_ms": 1000,
+      "png": "standby.png",
+      "gif": "standby.gif"
+    },
+    {
+      "state": "ignition",
+      "start_ms": 1000,
+      "duration_ms": 500,
+      "png": "ignition.png",
+      "gif": "ignition.gif"
+    },
+    {
+      "state": "ascent",
+      "start_ms": 1500,
+      "duration_ms": 3700,
+      "png": "ascent.png",
+      "gif": "ascent.gif"
+    },
+    {
+      "state": "coast",
+      "start_ms": 5200,
+      "duration_ms": 3000,
+      "png": "coast.png",
+      "gif": "coast.gif"
+    },
+    {
+      "state": "landing",
+      "start_ms": 8200,
+      "duration_ms": 2100,
+      "png": "landing.png",
+      "gif": "landing.gif"
+    },
+    {
+      "state": "touchdown",
+      "start_ms": 10300,
+      "duration_ms": 1700,
+      "png": "touchdown.png",
+      "gif": "touchdown.gif"
+    }
+  ]
+}

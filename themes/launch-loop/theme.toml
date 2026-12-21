@@ -1,0 +1,49 @@
+name = "Launch Loop"
+width = 960
+height = 500
+png = "background.png"
+gif = "background.gif"
+font = "../../fonts/DejaVuSansMono-Bold.ttf"
+label_font = "../../fonts/DejaVuSansMono.ttf"
+matte = "#121b31"
+label_color = "#bcdcea"
+number_color = "#f3fbff"
+accent = "#a0efde"
+outline_width = 2
+outline_color = "#142234"
+first_metric = "public_commits"
+
+[stats.total]
+label = "PUBLIC COMMITS"
+label_x = 43
+label_y = 123
+x = 43
+y = 160
+anchor = "lm"
+label_size = 17
+size = 47
+max_width = 240
+
+[stats.current]
+label = "CURRENT STREAK"
+label_x = 43
+label_y = 231
+x = 43
+y = 268
+anchor = "lm"
+label_size = 17
+size = 47
+max_width = 240
+unit = "days"
+
+[stats.longest]
+label = "LONGEST STREAK"
+label_x = 43
+label_y = 339
+x = 43
+y = 376
+anchor = "lm"
+label_size = 17
+size = 47
+max_width = 240
+unit = "days"
