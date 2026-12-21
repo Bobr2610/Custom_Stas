@@ -1,41 +1,32 @@
-# Custom Overlay Counter
+# Custom Stats
 
-## Пример с моими статами
+[![Launch Loop — публичные коммиты и серии активности Bobr2610](https://raw.githubusercontent.com/Bobr2610/Custom_Stas/main/examples/launch-loop/counter.gif)](https://github.com/Bobr2610/Custom_Stas/actions/workflows/update-counter.yml)
 
-[![Stats](https://raw.githubusercontent.com/Bobr2610/Custom_Stas/10d2b121d8e0cf5edac185dac584d42f39afea4e/counter.png)](https://github.com/Bobr2610/Custom_Stas)
+Анимация Launch Loop показывает число публичных коммитов, текущую и самую длинную серии активности. В [профиле Bobr2610](https://github.com/Bobr2610) отображается тот же GIF.
 
-Отображает **Total Contributions**, **Current Streak** и **Longest Streak** поверх вашего фонового изображения.
+[Исходники Launch Loop](themes/launch-loop) · [Статичный PNG](counter.png) · [Все темы](themes)
 
----
+## Обновление на GitHub
 
-## Настройка
+[GitHub Actions](.github/workflows/update-counter.yml) запускается ежедневно в 06:17 UTC и вручную через **Run workflow** в ветке `main`. Сборка получает статистику владельца репозитория и проверяет обе анимации. Если проверка проходит, она одним коммитом обновляет GIF и PNG в `examples/launch-loop/` и `examples/beavers/`, а также копию PNG ракеты в корне. При ошибке остаётся предыдущая публикация.
 
-### 1. Настройте фоновое изображение
+## Запуск
 
-Положите ваше изображение в папку `Theme/` (или `theme/`). Для темы с бобрами (`theme_beavers.png`) workflow автоматически разместит **Total Contributions**, **Current Streak** и **Longest Streak** поверх изображения.
+Установите Python 3.11+ и Pillow из `requirements.txt`. Команда для обеих тем с актуальными данными:
 
-### 2. (Опционально) Свои цифры
-
-Положите изображения цифр в папку `Theme/` (или `theme/`) с именами `0.png`, `1.png`, ... `9.png`. Если их нет, будут созданы автоматически.
-
-### 3. Запуск
-
-- **Автоматически:** каждый час и при пуше
-- **Вручную:** **Actions** → **Update Overlay Counter** → **Run workflow**
-
-Пользователь определяется автоматически по владельцу репозитория (`github.repository_owner`).
-
----
-
-## Структура файлов
-
+```bash
+python3 -m pip install -r requirements.txt
+python3 render.py --theme beavers --theme launch-loop --user Bobr2610 --output dist
 ```
-├── .github/workflows/update-counter.yml
-├── Theme/
-│   ├── theme_beavers.png  (тема с бобрами — 3 области для статистики)
-│   ├── 0.png ... 9.png   (цифры, создаются автоматически)
-│   └── *.png             (другие фоновые изображения)
-├── counter.json          (fallback при сбое API: {"total": N, "current": N, "longest": N})
-├── counter.png           (генерируется)
-└── README.md
-```
+
+Результат появится в `dist/beavers/` и `dist/launch-loop/`. Для одного пака передайте один `--theme`. Без этого параметра используется `active` из корневого `theme.toml`. Список паков выводит `python3 render.py --list`.
+
+В Beavers первое число — общее число вкладов. В Launch Loop — публичные коммиты, найденные GitHub Search. Текущая и самая длинная серии измеряются в днях. Снимки в `examples/` можно открыть сразу.
+
+## Менять картинки и координаты
+
+Внутри каждого пака есть `theme.toml`. Для Beavers в нём есть размеры и координаты воды, стен, оси, колеса, бобров и теней. Для Launch Loop рядом хранятся панорама, площадка, лист ImageGen и отдельные состояния ракеты.
+
+- Сменили слой или координаты сцены Beavers — выполните `python3 tools/make_beavers.py`.
+- Сменили лист состояний ракеты — выполните `python3 tools/make_vehicle_states.py`, затем `python3 tools/make_launch_loop.py`.
+- Сменили только координаты подписей или цифр — повторите `render.py`.
