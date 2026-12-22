@@ -75,7 +75,7 @@ def overlay(config, directory, values, size, visible=KEYS):
             continue
         layout = config["stats"][key]
         label_font = ImageFont.truetype(directory / config["label_font"], max(1, round(layout["label_size"] * sy)))
-        draw.text((round(layout["label_x"]*sx), round(layout["label_y"]*sy)), layout["label"], anchor="lm", font=label_font, fill=config["label_color"], **outline)
+        draw.text((round(layout["label_x"]*sx), round(layout["label_y"]*sy)), layout["label"], anchor=layout.get("label_anchor", "lm"), font=label_font, fill=config["label_color"], **outline)
         text = f"{value:,}"
         unit = layout.get("unit", "")
         if unit == "days" and value == 1:
@@ -94,6 +94,8 @@ def overlay(config, directory, values, size, visible=KEYS):
         x, y = round(layout["x"]*sx), round(layout["y"]*sy)
         if layout.get("anchor") == "rm":
             x -= round(total_width)
+        elif layout.get("anchor") == "mm":
+            x -= round(total_width / 2)
         draw.text((x, y), text, anchor="lm", font=font, fill=config["number_color"], **outline)
         if unit:
             draw.text((x+value_width+space, y+round(font_size*.14)), unit, anchor="lm", font=unit_font, fill=config["accent"], **outline)

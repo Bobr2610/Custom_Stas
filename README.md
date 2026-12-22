@@ -1,27 +1,33 @@
 # Custom Stats
 
-[![Launch Loop — публичные коммиты и серии активности Bobr2610](https://raw.githubusercontent.com/Bobr2610/Custom_Stas/main/examples/launch-loop/counter.gif)](https://github.com/Bobr2610/Custom_Stas/actions/workflows/update-counter.yml)
+[![Power Trio — вклады и серии активности Bobr2610](https://raw.githubusercontent.com/Bobr2610/Custom_Stas/main/examples/power-trio/counter.gif)](https://github.com/Bobr2610/Custom_Stas/actions/workflows/update-counter.yml)
 
-Анимация Launch Loop показывает число публичных коммитов, текущую и самую длинную серии активности. В [профиле Bobr2610](https://github.com/Bobr2610) отображается тот же GIF.
-
-[Исходники Launch Loop](themes/launch-loop) · [Статичный PNG](counter.png) · [Все темы](themes)
+[Исходники Power Trio](themes/power-trio) · [Статичный PNG](counter.png) · [Все темы](themes)
 
 ## Обновление на GitHub
 
-[GitHub Actions](.github/workflows/update-counter.yml) запускается ежедневно в 06:17 UTC и вручную через **Run workflow** в ветке `main`. Сборка получает статистику владельца репозитория и проверяет обе анимации. Если проверка проходит, она одним коммитом обновляет GIF и PNG в `examples/launch-loop/` и `examples/beavers/`, а также копию PNG ракеты в корне. При ошибке остаётся предыдущая публикация.
+[GitHub Actions](.github/workflows/update-counter.yml) запускается ежедневно в 06:17 UTC и вручную через **Run workflow** в ветке `main`. Сборка получает статистику владельца репозитория и проверяет три анимации. Если проверка проходит, она одним коммитом обновляет GIF и PNG в `examples/launch-loop/`, `examples/beavers/` и `examples/power-trio/`, а также копию PNG Power Trio в корне. При ошибке остаётся предыдущая публикация.
+
+## Power Trio
+
+[Студийная сессия](examples/power-trio/counter.gif) · [PNG](examples/power-trio/counter.png) · [Слои](themes/power-trio/layers)
+
+Барабан показывает число вкладов, гитара вокалиста — текущую серию, бас — рекордную. Для отдельной сборки используйте `python render.py --theme power-trio --user Bobr2610 --output dist/power-trio`.
+
+В `layers/layout.json` для каждого слоя указаны X, Y, ширина кадра и число кадров. Слои накладываются в порядке записи. Команда `python tools/make_power_trio.py` собирает сцену из PNG. Флаг `--redraw` заново рисует исходные слои и заменяет ручные правки. После сборки повторите рендер.
 
 ## Запуск
 
-Установите Python 3.11+ и Pillow из `requirements.txt`. Команда для обеих тем с актуальными данными:
+Установите Python 3.11+ и Pillow из `requirements.txt`. Команда для трёх тем с актуальными данными:
 
 ```bash
 python3 -m pip install -r requirements.txt
-python3 render.py --theme beavers --theme launch-loop --user Bobr2610 --output dist
+python3 render.py --theme beavers --theme launch-loop --theme power-trio --user Bobr2610 --output dist
 ```
 
 Результат появится в `dist/beavers/` и `dist/launch-loop/`. Для одного пака передайте один `--theme`. Без этого параметра используется `active` из корневого `theme.toml`. Список паков выводит `python3 render.py --list`.
 
-В Beavers первое число — общее число вкладов. В Launch Loop — публичные коммиты, найденные GitHub Search. Текущая и самая длинная серии измеряются в днях. Снимки в `examples/` можно открыть сразу.
+В Power Trio и Beavers первое число — общее число вкладов. В Launch Loop — публичные коммиты, найденные GitHub Search. Текущая и самая длинная серии измеряются в днях. Снимки в `examples/` можно открыть сразу.
 
 ## Менять картинки и координаты
 

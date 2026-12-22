@@ -1,4 +1,4 @@
-"""Check both render outputs before replacing published counters."""
+"""Check render outputs before replacing published counters."""
 from pathlib import Path
 import sys
 
@@ -6,7 +6,7 @@ from PIL import Image
 
 
 def check(root):
-    for theme in ("launch-loop", "beavers"):
+    for theme in ("launch-loop", "beavers", "power-trio"):
         with Image.open(root / theme / "counter.png") as png:
             if png.format != "PNG":
                 raise ValueError(f"{theme}: expected PNG")

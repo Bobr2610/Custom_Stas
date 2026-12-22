@@ -16,25 +16,25 @@ jobs:
   render:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: 'python -m pip install --only-binary=:all: -r requirements.txt'
-      - name: Render both counters
+      - name: Render counters
         env:
           OWNER: ${{ github.repository_owner }}
-        run: python render.py --theme beavers --theme launch-loop --user "$OWNER" --output dist
+        run: python render.py --theme beavers --theme launch-loop --theme power-trio --user "$OWNER" --output dist
       - name: Validate animations and publish together
         run: |
           python tools/check_counters.py dist
-          for theme in beavers launch-loop; do
+          for theme in beavers launch-loop power-trio; do
             cp dist/"$theme"/counter.{gif,png} examples/"$theme"/
           done
-          cp dist/launch-loop/counter.png counter.png
-          git add counter.png examples/{beavers,launch-loop}/counter.{gif,png}
+          cp dist/power-trio/counter.png counter.png
+          git add counter.png examples/{beavers,launch-loop,power-trio}/counter.{gif,png}
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

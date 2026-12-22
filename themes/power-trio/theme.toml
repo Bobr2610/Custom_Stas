@@ -1,0 +1,48 @@
+name = "Power Trio"
+width = 644
+height = 364
+png = "background.png"
+gif = "background.gif"
+font = "../../fonts/DejaVuSansMono-Bold.ttf"
+label_font = "../../fonts/DejaVuSansMono-Bold.ttf"
+matte = "#100c24"
+label_color = "#fff4d8"
+number_color = "#fff4d8"
+accent = "#ffcb56"
+outline_width = 0
+
+[stats.current]
+label = "CURRENT STREAK"
+label_x = 322
+label_y = 68
+label_anchor = "mm"
+label_size = 13
+anchor = "mm"
+x = 300
+y = 222
+size = 16
+max_width = 26
+
+[stats.total]
+label = "CONTRIBUTIONS"
+label_x = 167
+label_y = 68
+label_anchor = "mm"
+label_size = 13
+anchor = "mm"
+x = 167
+y = 237
+size = 16
+max_width = 55
+
+[stats.longest]
+label = "LONGEST STREAK"
+label_x = 490
+label_y = 68
+label_anchor = "mm"
+label_size = 13
+anchor = "mm"
+x = 512
+y = 222
+size = 16
+max_width = 26
