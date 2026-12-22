@@ -15,15 +15,11 @@
 
 ## Галерея
 
-Нажмите на картинку, чтобы открыть анимацию.
-
-| Превью | Тема и команда | Обновление |
-| --- | --- | --- |
-| [<img src="examples/beavers/counter.png" width="320" alt="Бобры, водопад и мельничное колесо">](examples/beavers/counter.gif) | **[Beavers](themes/beavers)**<br>Серия в центре мельничного колеса, остальные числа на деревянных табличках.<br>`--theme beavers` | Пример |
-| [<img src="examples/launch-loop/counter.png" width="320" alt="Ракета и панель телеметрии">](examples/launch-loop/counter.gif) | **[Launch Loop](themes/launch-loop)**<br>Ракета взлетает и возвращается на площадку. Все три показателя видны с первого кадра и остаются на экране весь полёт.<br>`--theme launch-loop` | Пример |
-| [<img src="examples/power-trio/counter.png" width="320" alt="Музыканты за студийным стеклом">](examples/power-trio/counter.gif) | **[Power Trio](themes/power-trio)**<br>На барабане — число вкладов, на гитарах — текущая и рекордная серии.<br>`--theme power-trio` | Ежедневно |
-
-Все темы показывают текущую и рекордную серии активности в днях. Третий показатель — общее число вкладов на GitHub. В **Launch Loop** вместо него отображается число публичных коммитов по данным GitHub Search. Поэтому значения в разных темах могут отличаться.
+<p align="center">
+  <a href="examples/beavers/counter.gif"><img src="examples/beavers/counter.png" width="32%" alt="Beavers"></a>
+  <a href="examples/launch-loop/counter.gif"><img src="examples/launch-loop/counter.png" width="32%" alt="Launch Loop"></a>
+  <a href="examples/power-trio/counter.gif"><img src="examples/power-trio/counter.png" width="32%" alt="Power Trio"></a>
+</p>
 
 ## Быстрый старт
 
