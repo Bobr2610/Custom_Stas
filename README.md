@@ -19,8 +19,8 @@
 
 | Превью | Тема и команда | Обновление |
 | --- | --- | --- |
-| [<img src="examples/beavers/counter.png" width="320" alt="Бобры, водопад и мельничное колесо">](examples/beavers/counter.gif) | **[Beavers](themes/beavers)**<br>Серия в центре мельничного колеса, остальные числа на деревянных табличках.<br>`--theme beavers` | Ежедневно |
-| [<img src="examples/launch-loop/counter.png" width="320" alt="Ракета и панель телеметрии">](examples/launch-loop/counter.gif) | **[Launch Loop](themes/launch-loop)**<br>Ракета взлетает и возвращается на площадку. Показатели появляются по ходу полёта.<br>`--theme launch-loop` | Ежедневно |
+| [<img src="examples/beavers/counter.png" width="320" alt="Бобры, водопад и мельничное колесо">](examples/beavers/counter.gif) | **[Beavers](themes/beavers)**<br>Серия в центре мельничного колеса, остальные числа на деревянных табличках.<br>`--theme beavers` | Пример |
+| [<img src="examples/launch-loop/counter.png" width="320" alt="Ракета и панель телеметрии">](examples/launch-loop/counter.gif) | **[Launch Loop](themes/launch-loop)**<br>Ракета взлетает и возвращается на площадку. Все три показателя видны с первого кадра и остаются на экране весь полёт.<br>`--theme launch-loop` | Пример |
 | [<img src="examples/power-trio/counter.png" width="320" alt="Музыканты за студийным стеклом">](examples/power-trio/counter.gif) | **[Power Trio](themes/power-trio)**<br>На барабане — число вкладов, на гитарах — текущая и рекордная серии.<br>`--theme power-trio` | Ежедневно |
 
 Все темы показывают текущую и рекордную серии активности в днях. Третий показатель — общее число вкладов на GitHub. В **Launch Loop** вместо него отображается число публичных коммитов по данным GitHub Search. Поэтому значения в разных темах могут отличаться.
@@ -58,18 +58,18 @@ python render.py --theme power-trio --values 1284 12 37 --output dist/power-trio
 Для собственного обновляемого счётчика сделайте форк, включите Actions и запустите первую сборку в ветке `main`. Затем вставьте в README профиля ссылку на готовый файл в своём форке.
 
 ```html
-<img src="https://raw.githubusercontent.com/USER/Custom_Stas/main/examples/beavers/counter.gif" width="400" alt="Статистика GitHub">
+<img src="https://raw.githubusercontent.com/USER/Custom_Stas/main/examples/power-trio/counter.gif" width="400" alt="Статистика GitHub">
 ```
 
-Замените `USER` на свой логин, а `beavers` — на папку нужной темы из [examples](examples). Для статичной картинки замените `counter.gif` на `counter.png`. Если вы переименовали форк, измените и `Custom_Stas` в ссылке.
+Замените `USER` на свой логин, а `power-trio` — на имя активной темы из [theme.toml](theme.toml). Для статичной картинки замените `counter.gif` на `counter.png`. Если вы переименовали форк, измените и `Custom_Stas` в ссылке.
 
 ## Автообновление
 
 [Build Custom Stats](.github/workflows/update-counter.yml) запускается по расписанию раз в сутки в **06:17 UTC**. Для ручного запуска откройте **Actions → Build Custom Stats → Run workflow** и выберите `main`.
 
-За один запуск скрипт получает статистику владельца репозитория, собирает указанные в workflow темы и [проверяет файлы](tools/check_counters.py). При успешной проверке изменившиеся GIF и PNG публикуются одним коммитом в `examples/`. При ошибке сборки остаётся последняя успешная публикация.
+Сборка обновляет **только тему из поля `active`** в корневом [theme.toml](theme.toml). После [проверки](tools/check_counters.py) GIF и PNG публикуются в `examples/<тема>/`, а копия PNG — в корне. Остальные примеры сохраняют прежние значения. При ошибке сборки остаётся последняя успешная публикация.
 
-Для публикации нужен доступ `contents: write`. Выбор темы в корневом `theme.toml` влияет только на запуск без `--theme`. Список тем в Actions и ссылка в профиле задаются отдельно.
+Чтобы сменить тему, измените `active`, запустите сборку и обновите ссылку на GIF в README профиля. Для публикации нужен доступ `contents: write`.
 
 ## Настройка тем
 
