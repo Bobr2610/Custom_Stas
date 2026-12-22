@@ -1,4 +1,4 @@
-"""Draw the Power Trio pixel sprites, stage and seamless 60 BPM loop."""
+"""Draw the Power Trio pixel sprites, stage and seamless 96 BPM loop."""
 
 from math import sin, cos, pi
 from pathlib import Path
@@ -568,7 +568,7 @@ def assemble():
         OUT / "background.gif",
         save_all=True,
         append_images=frames[1:],
-        duration=[120, 120, 120, 140] * 8,
+        duration=[10 * (round((i + 1) * 250 / 32) - round(i * 250 / 32)) for i in range(32)],
         loop=0,
         optimize=False,
     )
