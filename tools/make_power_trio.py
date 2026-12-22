@@ -439,11 +439,10 @@ def frame(i):
         rect(250, y, 9, 1, "#403d40")
     line((254, 85), (262, 90), INK, 2)
     layer("hud")
-    for x, c in [(85, GOLD), (240, "#e19562"), (408, "#8ac9c0")]:
-        x += 40
-        rect(x - 68, 15, 137, 21, INK)
-        rect(x - 66, 35, 133, 1, c)
-        poly([(x - 4, 37), (x + 4, 37), (x, 41)], c, None)
+    for x, c in [(100, GOLD), (280, "#e19562"), (460, "#8ac9c0")]:
+        rect(x - 86, 11, 173, 30, INK)
+        rect(x - 84, 39, 169, 2, c)
+        poly([(x - 5, 42), (x + 5, 42), (x, 47)], c, None)
     layer("glass")
     for x in (20, 33, 302):
         poly(
@@ -545,7 +544,7 @@ def build():
             x += 14
             y += 14
         manifest[key] = [x + FOAM_DEPTH, y + FOAM_DEPTH, width, len(parts)]
-    (folder / "layout.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (folder / "layout.json").write_text(json.dumps(manifest, indent=2) + "\n", newline="\n")
 
 
 def assemble():

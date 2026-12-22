@@ -14,9 +14,9 @@ outline_width = 0
 [stats.current]
 label = "CURRENT STREAK"
 label_x = 322
-label_y = 68
+label_y = 67
 label_anchor = "mm"
-label_size = 13
+label_size = 19
 anchor = "mm"
 x = 300
 y = 222
@@ -25,10 +25,10 @@ max_width = 26
 
 [stats.total]
 label = "CONTRIBUTIONS"
-label_x = 167
-label_y = 68
+label_x = 142
+label_y = 67
 label_anchor = "mm"
-label_size = 13
+label_size = 19
 anchor = "mm"
 x = 167
 y = 237
@@ -37,10 +37,10 @@ max_width = 55
 
 [stats.longest]
 label = "LONGEST STREAK"
-label_x = 490
-label_y = 68
+label_x = 502
+label_y = 67
 label_anchor = "mm"
-label_size = 13
+label_size = 19
 anchor = "mm"
 x = 512
 y = 222
