@@ -15,13 +15,13 @@
 
 ## Галерея
 
-Нажмите на картинку, чтобы открыть анимацию. Для Orbital Ops ссылка ведёт на анимированный фон без чисел.
+Нажмите на картинку, чтобы открыть анимацию.
 
 | Превью | Тема и команда | Обновление |
 | --- | --- | --- |
 | [<img src="examples/beavers/counter.png" width="320" alt="Бобры, водопад и мельничное колесо">](examples/beavers/counter.gif) | **[Beavers](themes/beavers)**<br>Серия в центре мельничного колеса, остальные числа на деревянных табличках.<br>`--theme beavers` | Ежедневно |
 | [<img src="examples/launch-loop/counter.png" width="320" alt="Ракета и панель телеметрии">](examples/launch-loop/counter.gif) | **[Launch Loop](themes/launch-loop)**<br>Ракета взлетает и возвращается на площадку. Показатели появляются по ходу полёта.<br>`--theme launch-loop` | Ежедневно |
-| [<img src="themes/orbital/preview.png" width="320" alt="Орбитальная панель с индикаторами">](themes/orbital/background.gif) | **[Orbital Ops](themes/orbital)**<br>Космическая панель с движущимся маяком.<br>`--theme orbital` | Локально |
+| [<img src="examples/power-trio/counter.png" width="320" alt="Музыканты за студийным стеклом">](examples/power-trio/counter.gif) | **[Power Trio](themes/power-trio)**<br>На барабане — число вкладов, на гитарах — текущая и рекордная серии.<br>`--theme power-trio` | Ежедневно |
 
 Все темы показывают текущую и рекордную серии активности в днях. Третий показатель — общее число вкладов на GitHub. В **Launch Loop** вместо него отображается число публичных коммитов по данным GitHub Search. Поэтому значения в разных темах могут отличаться.
 
@@ -42,7 +42,7 @@ python render.py --theme beavers --user Bobr2610 --output dist/beavers
 Повторите `--theme` для каждой темы. При выборе нескольких тем скрипт сам создаёт для них подпапки в каталоге вывода.
 
 ```bash
-python render.py --theme beavers --theme launch-loop --theme orbital --user Bobr2610 --output dist
+python render.py --theme beavers --theme launch-loop --theme power-trio --user Bobr2610 --output dist
 ```
 
 ### Проверка без сети
@@ -50,7 +50,7 @@ python render.py --theme beavers --theme launch-loop --theme orbital --user Bobr
 Вместо `--user` передайте три числа в порядке `TOTAL CURRENT LONGEST`. Например, эта команда покажет 1 284 вклада, текущую серию в 12 дней и рекорд в 37 дней.
 
 ```bash
-python render.py --theme orbital --values 1284 12 37 --output dist/orbital
+python render.py --theme power-trio --values 1284 12 37 --output dist/power-trio
 ```
 
 ## Добавление в профиль
@@ -81,4 +81,4 @@ python render.py --theme orbital --values 1284 12 37 --output dist/orbital
 | --- | --- |
 | [Beavers](themes/beavers/theme.toml) | После изменения слоёв мельницы или их положения запустите `python tools/make_beavers.py`. |
 | [Launch Loop](themes/launch-loop/theme.toml) | После замены листа состояний ракеты запустите `python tools/make_vehicle_states.py`, затем `python tools/make_launch_loop.py`. |
-| [Orbital Ops](themes/orbital/theme.toml) | `python tools/make_themes.py` пересобирает фон этой темы вместе с другими фонами из скрипта. |
+| [Power Trio](themes/power-trio/theme.toml) | `python tools/make_power_trio.py` собирает сцену из [слоёв](themes/power-trio/layers). Флаг `--redraw` перерисует слои и заменит ручные правки. |
