@@ -1,9 +1,6 @@
 # Custom Stats
 
 <p align="center">
-  <a href="https://github.com/Bobr2610"><strong>Профиль @Bobr2610 ↗</strong></a> · Сейчас выбрана тема <strong>Power Trio</strong>
-</p>
-<p align="center">
   <a href="https://github.com/Bobr2610">
     <img src="examples/power-trio/counter.gif" width="644" alt="Power Trio в действии — статистика Bobr2610 на барабане и гитарах">
   </a>
